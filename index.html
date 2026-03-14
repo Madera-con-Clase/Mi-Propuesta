@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Estudios: Mobiliario Exento y Decorativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+        .module-card { transition: transform 0.3s ease; border-radius: 1.5rem; }
+        .module-card:hover { transform: translateY(-5px); }
+        .step-number { background: #e2e8f0; color: #475569; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; flex-shrink: 0; }
+        .instructor-card { background: #f1f5f9; border-left: 4px solid #3b82f6; }
+        .roadmap-line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: #e2e8f0; z-index: 1; transform: translateY(-50%); }
+        .roadmap-dot { width: 40px; height: 40px; background: white; border: 3px solid #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; position: relative; margin: 0 auto 10px; }
+        .roadmap-step { flex: 1; text-align: center; position: relative; }
+        .hour-badge { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+        .activity-tag { background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-right: 4px; }
+        
+        /* Estilos para el sistema de pestañas */
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .nav-btn.active { 
+            background: #3b82f6; 
+            color: white; 
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .project-card img { transition: transform 0.5s ease; }
+        .project-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    
+    <!-- Navegación de Pestañas -->
+    <div class="max-w-5xl mx-auto mb-6 flex justify-center">
+        <div class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-200 flex gap-2">
+            <button onclick="showTab('propuesta')" id="btn-propuesta" class="nav-btn active px-6 py-2 rounded-xl text-sm font-bold uppercase tracking-wider transition-all">
+                <i class="fas fa-list-ul mr-2"></i> Plan de Estudio
+            </button>
+            <button onclick="showTab('logros')" id="btn-logros" class="nav-btn px-6 py-2 rounded-xl text-sm font-bold uppercase tracking-wider text-slate-500 hover:text-blue-600 transition-all">
+                <i class="fas fa-images mr-2"></i> Logros
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden">
+        
+        <!-- PESTAÑA 1: PROPUESTA / PLAN DE ESTUDIOS -->
+        <div id="propuesta" class="tab-content active">
+            <!-- Header -->
+            <div class="gradient-bg p-8 text-white text-center">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4">Mobiliario de Piso y Complementos</h1>
+                <p class="text-blue-200 text-lg md:text-xl font-light uppercase tracking-widest">Especialización en Cómodas y Nocheros 2026</p>
+                <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm">
+                    <span class="bg-white/10 px-4 py-2 rounded-full border border-white/20"><i class="fas fa-couch mr-2"></i>Muebles Exentos (Sin anclaje)</span>
+                    <span class="bg-white/10 px-4 py-2 rounded-full border border-white/20"><i class="fas fa-laptop-code mr-2"></i>Diseño Modular</span>
+                    <span class="bg-white/10 px-4 py-2 rounded-full border border-white/20"><i class="fas fa-clock mr-2"></i>Total: 36 Horas Sugeridas</span>
+                </div>
+            </div>
+
+            <!-- Roadmap -->
+            <div class="p-8 bg-white border-b overflow-x-auto">
+                <h2 class="text-center text-sm font-bold text-slate-400 uppercase tracking-[0.2em] mb-10">Flujo de Creación de Muebles Autónomos</h2>
+                <div class="relative flex min-w-[600px] justify-between items-start">
+                    <div class="roadmap-line"></div>
+                    
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-pencil-ruler text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Diseño Modular</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Estructuras autoportantes</p>
+                    </div>
+
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-desktop text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Modelado 3D</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Cajoneras y gabinetes</p>
+                    </div>
+
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-layer-group text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Despiece</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Optimización de tableros</p>
+                    </div>
+
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-sliders text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Herrajes</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Correderas y patas</p>
+                    </div>
+
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-hammer text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Ensamblaje</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Armado estructural</p>
+                    </div>
+
+                    <div class="roadmap-step">
+                        <div class="roadmap-dot text-blue-600"><i class="fas fa-medal text-sm"></i></div>
+                        <p class="font-bold text-slate-800 text-xs uppercase">Acabados</p>
+                        <p class="text-[10px] text-slate-500 mt-1 px-2 italic text-balance">Estética y movilidad</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapas -->
+            <div class="p-8 bg-slate-50">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Etapa 1 -->
+                    <div class="module-card bg-white p-6 shadow-md border-t-4 border-blue-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-xs font-bold uppercase">Etapa 1</span>
+                            <span class="hour-badge px-2 py-1 rounded text-[10px] font-bold"><i class="far fa-clock mr-1"></i>12 Horas</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Estructuras y Diseño</h3>
+                        <p class="text-xs text-slate-400 font-bold uppercase mb-4 tracking-wider">Actividades Clave:</p>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="step-number mr-2">01</span><span><span class="activity-tag">Teoría</span>Estabilidad de muebles de piso (Cómodas y Nocheros).</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">02</span><span><span class="activity-tag">3D</span>Modelado de gabinetes con bases sólidas y zócalos.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">03</span><span><span class="activity-tag">Cálculo</span>Sistemas de cajones: Descuentos técnicos según correderas.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">04</span><span><span class="activity-tag">Taller</span>Diseño de tapas superiores decorativas y sobresalientes.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="module-card bg-white p-6 shadow-md border-t-4 border-emerald-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded text-xs font-bold uppercase">Etapa 2</span>
+                            <span class="hour-badge px-2 py-1 rounded text-[10px] font-bold"><i class="far fa-clock mr-1"></i>12 Horas</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Materialidad y Herrajes</h3>
+                        <p class="text-xs text-slate-400 font-bold uppercase mb-4 tracking-wider">Actividades Clave:</p>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="step-number mr-2">01</span><span><span class="activity-tag">Logística</span>Selección de texturas para muebles de alto contacto.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">02</span><span><span class="activity-tag">Taller</span>Instalación de patas decorativas y niveladores de piso.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">03</span><span><span class="activity-tag">Frentes</span>Técnicas de ensamble para puertas y frentes de cajón.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">04</span><span><span class="activity-tag">Corte</span>Optimización en CorteCloud enfocada en piezas pequeñas.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="module-card bg-white p-6 shadow-md border-t-4 border-orange-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded text-xs font-bold uppercase">Etapa 3</span>
+                            <span class="hour-badge px-2 py-1 rounded text-[10px] font-bold"><i class="far fa-clock mr-1"></i>12 Horas</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Ensamblaje y Detallado</h3>
+                        <p class="text-xs text-slate-400 font-bold uppercase mb-4 tracking-wider">Actividades Clave:</p>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="step-number mr-2">01</span><span><span class="activity-tag">Práctica</span>Armado de cuerpo estructural con sistema de minifix o tornillo.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">02</span><span><span class="activity-tag">Cajones</span>Alineación perfecta de frentes y tiradores (manijas).</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">03</span><span><span class="activity-tag">Traseras</span>Colocación de fondos para garantizar la escuadra del mueble.</span></li>
+                            <li class="flex items-start"><span class="step-number mr-2">04</span><span><span class="activity-tag">Remate</span>Limpieza y protección de cantos para muebles de uso diario.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: LOGROS (Integrada de la Sesión 2) -->
+        <div id="logros" class="tab-content">
+            <div class="gradient-bg p-8 text-white text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Lo que puedes lograr</h2>
+                <p class="text-blue-200 text-lg font-light uppercase tracking-widest">Resultados Reales de Fabricación</p>
+                <p class="mt-4 text-sm text-white/70 max-w-2xl mx-auto">Muebles de alto impacto estético, listos para vender o disfrutar, diseñados para ser 100% autónomos.</p>
+            </div>
+
+            <div class="p-8 bg-slate-50">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Proyecto 1 -->
+                    <div class="bg-white rounded-[2rem] overflow-hidden shadow-lg group project-card border border-slate-200">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://i.imgur.com/j6PNrem.png" alt="Cómoda Nórdica" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Cómoda Nórdica 3</h3>
+                            <p class="text-sm text-slate-500 mb-4">Dominio de cajones de gran formato y estructuras autoportantes con acabado en madera natural.</p>
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">ESTILO ESCANDINAVO</span>
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">DISEÑO DE PISO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2 -->
+                    <div class="bg-white rounded-[2rem] overflow-hidden shadow-lg group project-card border border-slate-200">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://i.imgur.com/Ttu9u2M.png" alt="Nocheros Elegance" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Nocheros Elegance Duo</h3>
+                            <p class="text-sm text-slate-500 mb-4">Precisión en piezas pequeñas y herrajes decorativos que elevan la estética del dormitorio.</p>
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">ALTA PRECISIÓN</span>
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">MULTIFUNCIONAL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 3 -->
+                    <div class="bg-white rounded-[2rem] overflow-hidden shadow-lg group project-card border border-slate-200">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://i.imgur.com/RC1Ockz.png" alt="Gabinete Natural" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Gabinete Natural Loft</h3>
+                            <p class="text-sm text-slate-500 mb-4">Alineación perfecta de puertas de gran formato y veta continua para almacenamiento vertical.</p>
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">MAX STORAGE</span>
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">VETA CONTINUA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 4 -->
+                    <div class="bg-white rounded-[2rem] overflow-hidden shadow-lg group project-card border border-slate-200">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://i.imgur.com/4U5cCp7.png" alt="Urban Buffet" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Aparador Urban Buffet</h3>
+                            <p class="text-sm text-slate-500 mb-4">Construcción de cuerpos largos y puertas múltiples, ideal para zonas sociales modernas.</p>
+                            <div class="flex gap-2">
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">DISEÑO DE AUTOR</span>
+                                <span class="text-[10px] font-bold px-3 py-1 bg-slate-100 text-slate-600 rounded-md">GRAN FORMATO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Final -->
+                <div class="mt-12 text-center">
+                    <a href="tel:3126453241" class="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-lg transition-all shadow-xl shadow-blue-900/20 active:scale-95">
+                        <i class="fas fa-phone-alt"></i> Consultar Inscripción: 312 645 3241
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructor (Visible en ambos) -->
+        <div class="p-8 bg-white border-t border-b">
+            <div class="instructor-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <h3 class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">Instructor Especialista</h3>
+                    <p class="text-2xl font-bold text-slate-800">Jorge Alonso Rincón Ramírez</p>
+                    <p class="text-xs text-slate-500 font-medium">Experto en Mobiliario Autónomo y Diseño de Autor</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <div class="flex items-center text-slate-700 font-semibold">
+                        <div class="bg-blue-600 text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <span>312 645 3241</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="p-8 text-center bg-slate-50">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-400 uppercase font-bold">Sin Anclajes</p>
+                    <p class="text-lg font-bold text-slate-800">100% Autónomo</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-400 uppercase font-bold">Módulos</p>
+                    <p class="text-lg font-bold text-slate-800">3 Etapas</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-400 uppercase font-bold">Proyecto</p>
+                    <p class="text-lg font-bold text-slate-800">Mueble Real</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-400 uppercase font-bold">Año</p>
+                    <p class="text-lg font-bold text-slate-800">2026</p>
+                </div>
+            </div>
+            <p class="text-slate-600 font-medium italic mb-2">"Lleva tu creatividad a otro nivel realizando tus propios proyectos, y por qué no, ¡emprender!"</p>
+            <p class="text-slate-400 text-sm">Crea piezas funcionales que transforman cualquier espacio sin necesidad de taladrar muros.</p>
+        </div>
+
+    </div>
+
+    <div class="mt-8 text-center text-slate-400 text-xs">
+        <p>© 2026 • Jorge Alonso Rincón Ramírez • Diseño de Mobiliario a Medida</p>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar el seleccionado
+            document.getElementById(tabId).classList.add('active');
+
+            // Actualizar botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-slate-500');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-slate-500');
+
+            // Scroll al inicio suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
